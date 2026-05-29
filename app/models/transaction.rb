@@ -3,8 +3,10 @@ class Transaction < ApplicationRecord
 
   enum :transaction_type, { expense: 0, income: 1 }
 
+  validates :name, :amount, :due_date, :transaction_type, presence: true
+
   def formatted_due_date
-    due_date.strftime("%b %d, %Y")
+    due_date&.strftime("%b %d, %Y") || "-"
   end
 
   def type_badge_class

@@ -11,11 +11,37 @@
 
     <div class="budget-dashboard__actions">
       <%= link_to "Back to budgets", budgets_path, class: "btn btn--outline" %>
-      <%= link_to "Edit", edit_budget_path(@budget), class: "btn btn--outline" %>
+      <button type="button" popovertarget="<%= dom_id(@budget) %>" popovertargetaction="toggle" class="btn btn--outline">
+        Edit
+      </button>
       <%= button_to "Delete", @budget, method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "btn btn--outline-danger" %>
-      <%= link_to "Add transaction", new_budget_transaction_path(@budget), class: "btn" %>
+      <button type="button" popovertarget="<%= dom_id(@budget, :transaction) %>" popovertargetaction="toggle" class="btn">
+        Add transaction
+      </button>
     </div>
   </header>
+
+  <div class="budget-edit-popover__panel surface-card" id="<%= dom_id(@budget) %>" popover="auto">
+    <div class="budget-edit-popover__panel-header">
+      <div>
+        <p class="budget-edit-popover__eyebrow">Edit budget</p>
+        <h2 class="budget-edit-popover__title">Update month</h2>
+      </div>
+    </div>
+
+    <%= render "form", budget: @budget %>
+  </div>
+
+  <div class="budget-edit-popover__panel surface-card" id="<%= dom_id(@budget, :transaction) %>" popover="auto">
+    <div class="budget-edit-popover__panel-header">
+      <div>
+        <p class="budget-edit-popover__eyebrow">New transaction</p>
+        <h2 class="budget-edit-popover__title">Add to this budget</h2>
+      </div>
+    </div>
+
+    <%= render "transactions/form", budget: @budget, transaction: Transaction.new %>
+  </div>
 
   <div class="budget-dashboard__summary">
     <div class="metric-grid">
@@ -45,15 +71,33 @@
           <th>Due Date</th>
           <th>Type</th>
           <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @budget.transactions.each do |transaction| %>
-          <tr>
-            <td><%= transaction.name.capitalize %></td>
+            <td>
+              <div class="table__actions">
+                <button type="button" popovertarget="<%= dom_id(transaction) %>" popovertargetaction="toggle" class="btn btn--outline btn--table">
+                  Edit
+                </button>
+                <%= button_to "Delete", budget_transaction_path(@budget, transaction), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "btn btn--outline-danger btn--table" %>
+              </div>
+            </td>
+          </tr>
+
+          <tr aria-hidden="true" class="transaction-popover-row">
+            <td colspan="5">
+              <div id="<%= dom_id(transaction) %>" popover="auto" class="budget-edit-popover__panel surface-card transaction-edit-popover__panel">
+                <div class="budget-edit-popover__panel-header">
+                  <div>
+                    <p class="budget-edit-popover__eyebrow">Edit transaction</p>
+                    <h2 class="budget-edit-popover__title"><%= transaction.name.to_s.presence || "Edit" %></h2>
+                  </div>
+                </div>
+
+                <%= render "transactions/form", budget: @budget, transaction: transaction %>
+              </div>
+            </td>
+          </tr>
             <td><%= number_to_currency(transaction.amount) %></td>
             <td><%= transaction.formatted_due_date %></td>
-            <td><span class="<%= transaction.type_badge_class %>"><%= transaction.transaction_type.capitalize %></span></td>
+            <td><span class="<%= transaction.type_badge_class %>"><%= transaction.transaction_type.to_s.capitalize %></span></td>
             <td>
               <div class="table__actions">
                 <%= link_to "Edit", edit_budget_transaction_path(@budget, transaction), class: "btn btn--outline btn--table" %>

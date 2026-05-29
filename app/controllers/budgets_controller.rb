@@ -8,6 +8,7 @@ class BudgetsController < ApplicationController
 
   # GET /budgets/1 or /budgets/1.json
   def show
+    @transaction = Transaction.new(budget: @budget)
   end
 
   # GET /budgets/new

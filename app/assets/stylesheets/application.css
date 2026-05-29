@@ -450,6 +450,87 @@ a.btn--outline-danger:hover,
 	align-items: center;
 }
 
+.budget-edit-popover__panel {
+	position: fixed;
+	top: 7.5rem;
+	right: max(1rem, calc((100vw - var(--content-width)) / 2));
+	z-index: 30;
+	width: min(26rem, calc(100vw - 2rem));
+	padding: 1rem;
+	background: var(--surface-solid);
+	border: 1px solid var(--border);
+	border-radius: 18px;
+	box-shadow: 0 18px 55px rgba(15, 23, 42, 0.16);
+	transform-origin: top right;
+}
+
+.budget-edit-popover__panel#budget_transaction {
+	top: 7.5rem;
+}
+
+.budget-edit-popover__panel:popover-open {
+	display: block;
+	animation: budget-popover-in 0.16s ease-out;
+}
+
+.budget-edit-popover__panel::backdrop {
+	background: rgba(15, 23, 42, 0.08);
+}
+
+.budget-edit-popover__panel-header {
+	margin-bottom: 1rem;
+}
+
+.budget-edit-popover__eyebrow {
+	margin: 0;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text-soft);
+}
+
+.budget-edit-popover__title {
+	margin: 0.2rem 0 0;
+	font-size: 1.05rem;
+	line-height: 1.2;
+}
+
+.budget-edit-popover .form {
+	gap: 0.9rem;
+}
+
+.transaction-edit-popover__panel {
+	/* position near the top-right like budget panel but allow horizontal centering */
+	position: fixed;
+	top: 10.5rem;
+	left: max(1rem, calc((100vw - var(--content-width)) / 2));
+	z-index: 40;
+	width: min(26rem, calc(100vw - 2rem));
+	padding: 1rem;
+	background: var(--surface-solid);
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	box-shadow: 0 18px 55px rgba(15, 23, 42, 0.12);
+	transform-origin: top right;
+}
+
+.transaction-popover-row {
+	display: none; /* keep panel visually out of table flow; popover will display over */
+}
+
+@keyframes budget-popover-in {
+	from {
+		opacity: 0;
+		transform: translateY(-8px) scale(0.98);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
 .budget-dashboard__summary {
 	padding-top: 0.3rem;
 }
@@ -564,6 +645,12 @@ a.btn--outline-danger:hover,
 	display: inline-block;
 }
 
+[popover] {
+    inset: unset;
+    top: anchor(bottom);
+    right: anchor(right);
+}
+
 @media (max-width: 720px) {
 	.app-shell {
 		width: min(calc(100% - 1rem), var(--content-width));
@@ -582,6 +669,11 @@ a.btn--outline-danger:hover,
 
 	.metric-grid {
 		grid-template-columns: 1fr;
+	}
+
+	.budget-edit-popover__panel {
+		right: 1rem;
+		width: min(100vw - 1.5rem, 26rem);
 	}
 
 	.table th,
