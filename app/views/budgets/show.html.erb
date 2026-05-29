@@ -1,0 +1,68 @@
+<% if notice.present? %>
+  <p class="notice"><%= notice %></p>
+<% end %>
+
+<section class="budget-dashboard page-card">
+  <header class="budget-dashboard__header">
+    <div>
+      <p class="budget-dashboard__meta">Monthly budget</p>
+      <h1 class="budget-dashboard__title"><%= @budget.formatted_month %> Budget</h1>
+    </div>
+
+    <div class="budget-dashboard__actions">
+      <%= link_to "Back to budgets", budgets_path, class: "btn btn--outline" %>
+      <%= link_to "Edit", edit_budget_path(@budget), class: "btn btn--outline" %>
+      <%= button_to "Delete", @budget, method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "btn btn--outline-danger" %>
+      <%= link_to "Add transaction", new_budget_transaction_path(@budget), class: "btn" %>
+    </div>
+  </header>
+
+  <div class="budget-dashboard__summary">
+    <div class="metric-grid">
+      <div class="metric-card metric-card--income">
+        <span class="metric-card__label">Total Income</span>
+        <div class="metric-card__value"><%= number_to_currency(@budget.total_income) %></div>
+      </div>
+
+      <div class="metric-card metric-card--expenses">
+        <span class="metric-card__label">Total Expenses</span>
+        <div class="metric-card__value"><%= number_to_currency(@budget.total_expenses) %></div>
+      </div>
+
+      <div class="metric-card metric-card--balance">
+        <span class="metric-card__label">Remaining Balance</span>
+        <div class="metric-card__value"><%= number_to_currency(@budget.remaining_balance) %></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card surface-card">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Amount</th>
+          <th>Due Date</th>
+          <th>Type</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @budget.transactions.each do |transaction| %>
+          <tr>
+            <td><%= transaction.name.capitalize %></td>
+            <td><%= number_to_currency(transaction.amount) %></td>
+            <td><%= transaction.formatted_due_date %></td>
+            <td><span class="<%= transaction.type_badge_class %>"><%= transaction.transaction_type.capitalize %></span></td>
+            <td>
+              <div class="table__actions">
+                <%= link_to "Edit", edit_budget_transaction_path(@budget, transaction), class: "btn btn--outline btn--table" %>
+                <%= button_to "Delete", budget_transaction_path(@budget, transaction), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "btn btn--outline-danger btn--table" %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

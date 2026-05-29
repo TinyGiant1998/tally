@@ -1,0 +1,18 @@
+<% content_for :title, "Editing transaction" %>
+
+<section class="page-card stack">
+	<header class="page-header">
+		<div>
+			<p class="page-subtitle">Transaction setup</p>
+			<h1 class="page-title">Editing transaction</h1>
+		</div>
+
+		<div class="page-actions">
+			<%= link_to "Back to budget", budget_path(@budget), class: "btn btn--ghost" %>
+		</div>
+	</header>
+
+	<%= render "form", budget: @budget, transaction: @transaction %>
+</section>
+
+

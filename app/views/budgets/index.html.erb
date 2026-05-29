@@ -1,0 +1,28 @@
+<% if notice.present? %>
+  <p class="notice"><%= notice %></p>
+<% end %>
+
+<% content_for :title, "Budgets" %>
+
+<section class="page-card stack">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Budgets</h1>
+      <p class="page-subtitle">Track each month from one clean overview.</p>
+    </div>
+
+    <div class="page-actions">
+      <%= link_to "New budget", new_budget_path, class: "btn" %>
+    </div>
+  </header>
+
+  <% if @budgets.any? %>
+    <ul id="budgets" class="page-list">
+      <%= render @budgets %>
+    </ul>
+  <% else %>
+    <div class="empty-state">No budgets yet. Create your first month to get started.</div>
+  <% end %>
+</section>
+
+

@@ -1,0 +1,20 @@
+<% if notice.present? %>
+  <p class="notice"><%= notice %></p>
+<% end %>
+
+<section class="page-card stack">
+  <header class="page-header">
+    <div>
+      <p class="page-subtitle">Transaction details</p>
+      <h1 class="page-title"><%= @transaction.name %></h1>
+    </div>
+
+    <div class="page-actions">
+      <%= link_to "Edit this transaction", edit_budget_transaction_path(@transaction.budget, @transaction), class: "btn btn--ghost" %>
+      <%= link_to "Back to budget", budget_path(@transaction.budget), class: "btn btn--ghost" %>
+      <%= button_to "Destroy this transaction", @transaction, method: :delete, class: "btn btn--danger" %>
+    </div>
+  </header>
+
+  <%= render @transaction %>
+</section>

@@ -1,0 +1,26 @@
+<div id="<%= dom_id transaction %>" class="record-card surface-card">
+  <div class="record-card__group">
+    <span class="record-card__label">Budget</span>
+    <div class="record-card__value"><%= transaction.budget.formatted_month %></div>
+  </div>
+
+  <div class="record-card__group">
+    <span class="record-card__label">Name</span>
+    <div class="record-card__value"><%= transaction.name %></div>
+  </div>
+
+  <div class="record-card__group">
+    <span class="record-card__label">Amount</span>
+    <div class="record-card__value"><%= number_to_currency(transaction.amount) %></div>
+  </div>
+
+  <div class="record-card__group">
+    <span class="record-card__label">Due date</span>
+    <div class="record-card__value"><%= transaction.formatted_due_date %></div>
+  </div>
+
+  <div class="record-card__group">
+    <span class="record-card__label">Transaction type</span>
+    <div class="record-card__value"><%= transaction.transaction_type.capitalize %></div>
+  </div>
+</div>

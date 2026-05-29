@@ -1,0 +1,37 @@
+<%= form_with(model: [ budget, transaction ], html: { class: "form" }) do |form| %>
+  <% if transaction.errors.any? %>
+    <div class="form__errors">
+      <h2><%= pluralize(transaction.errors.count, "error") %> prohibited this transaction from being saved:</h2>
+
+      <ul>
+        <% transaction.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div class="field">
+    <%= form.label :amount %>
+    <%= form.number_field :amount %>
+  </div>
+
+  <div class="field">
+    <%= form.label :due_date %>
+    <%= form.date_field :due_date %>
+  </div>
+
+  <div class="field">
+    <%= form.label :transaction_type %>
+    <%= form.select :transaction_type, Transaction.types_for_select %>
+  </div>
+
+  <div class="form__actions">
+    <%= form.submit class: "btn" %>
+  </div>
+<% end %>

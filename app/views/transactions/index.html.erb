@@ -1,0 +1,31 @@
+<% if notice.present? %>
+  <p class="notice"><%= notice %></p>
+<% end %>
+
+<% content_for :title, "Transactions" %>
+
+<section class="page-card stack">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Transactions</h1>
+      <p class="page-subtitle">A simple ledger view of every transaction in the app.</p>
+    </div>
+
+    <div class="page-actions">
+      <%= link_to "Back to budgets", budgets_path, class: "btn" %>
+    </div>
+  </header>
+
+  <% if @transactions.any? %>
+    <div id="transactions" class="grid">
+      <% @transactions.each do |transaction| %>
+        <%= render transaction %>
+        <div class="inline-links">
+          <%= link_to "Show this transaction", transaction, class: "btn btn--ghost" %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">No transactions yet. Create one to start tracking activity.</div>
+  <% end %>
+</section>
